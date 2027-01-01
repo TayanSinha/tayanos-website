@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>TayanOs - AI-assisted operating system</title>
+<meta name="description" content="TayanOs is a lightweight, AI-assisted operating system with an offline chatbot, kernel updater and CUDA support.">
+<style>
+:root{--bg:#081a2b;--panel:#10273d;--line:#2b496a;--text:#f2f6ff;--muted:#b4c5de;--accent:#a9e6e4;--accent2:#c3b7f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#081a2b 0,#0b2b43 35%,#1d2c4c 70%,#140f1f 100%);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:9;background:rgba(8,26,43,.92);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;font-size:22px;display:flex;align-items:center}.logo img{width:36px;height:36px;margin-right:10px}.logo b{color:var(--accent)}
+.links{display:flex;gap:26px;color:var(--muted);font-size:15px}
+.links a:hover{color:var(--text)}
+header{position:relative;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:grid;place-items:center;padding:60px 0;text-align:center;overflow:hidden;background:url(wallpaper-hero.jpg) center/cover}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,20,34,.38),rgba(5,20,34,.58) 65%,#081a2b)}
+header .hero{position:relative;z-index:1;width:100%;max-width:1600px;margin:auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;text-align:center}
+.hero h1{font-size:clamp(32px,3.4vw,54px)}
+.hero .sub{margin:0 0 24px}
+.hero .btn{margin:6px 6px 6px 0}
+.boot{aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 20px 60px #0009}
+.boot iframe{display:block;width:100%;height:100%;border:0}
+@media(max-width:900px){header .hero{grid-template-columns:1fr;text-align:center}.hero .sub{margin:0 auto 24px}.hero .btn{margin:6px}}
+header .sub{color:#e4ecfa}
+.hero-logo{display:block;width:96px;margin:0 auto 18px}
+.featured{display:block;width:100%;margin-bottom:18px;border-radius:14px;border:1px solid var(--line);cursor:pointer}
+.screen-slider{position:relative}
+.screen-track{display:flex;overflow:hidden;border-radius:14px;scroll-behavior:smooth}
+.screen-slide{flex:0 0 100%;min-width:100%;margin:0;position:relative;cursor:pointer}
+.screen-slide .frame{border-radius:14px}
+.screen-slide figcaption{position:absolute;left:18px;bottom:14px;margin:0;padding:7px 12px;border-radius:8px;background:#061827cc;color:#fff}
+.screen-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.screen-dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:var(--muted);cursor:pointer}
+.screen-dots button.active{background:var(--accent)}
+.pass{max-width:700px;margin:0 auto 30px;padding:14px 18px;text-align:center;border:1px dashed var(--accent);border-radius:10px;background:var(--panel)}
+.pass code{font-size:19px;font-weight:700;color:var(--accent)}
+h1{font-size:clamp(36px,6vw,66px);line-height:1.08;letter-spacing:-.02em;margin-bottom:20px}
+h1 span{color:var(--accent)}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:8px}
+.sub{color:var(--muted);max-width:640px;margin:0 auto 30px}
+.btn{display:inline-block;padding:13px 26px;border-radius:10px;font-weight:700;margin:6px;border:1px solid var(--line)}
+.btn.main{background:var(--accent);color:#06202e;border-color:var(--accent)}
+section{padding:70px 0}
+.head{text-align:center;margin-bottom:36px}.head p{color:var(--muted)}
+.frame{aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;display:grid;place-items:center;color:var(--muted);text-align:center}
+.frame img,.frame iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.shots figure{cursor:pointer}
+figcaption{margin-top:10px;color:var(--muted);font-size:15px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.card{grid-column:span 2;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;background:linear-gradient(145deg,rgba(24,57,82,.96),rgba(10,35,55,.96));border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 14px 34px rgba(0,0,0,.12);position:relative;overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card::before{content:"";position:absolute;top:0;left:28px;width:48px;height:3px;border-radius:0 0 4px 4px;background:var(--accent)}
+.card:hover{transform:translateY(-5px);border-color:rgba(89,214,197,.55);box-shadow:0 18px 42px rgba(0,0,0,.22)}
+.card.wide{grid-column:span 3;min-height:210px}
+.card h3{color:var(--accent2);margin:10px 0 12px;font-size:21px;letter-spacing:-.01em;text-align:center}
+.card p{color:var(--muted);line-height:1.7;margin:0;text-align:center}
+.slider{position:relative}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 calc((100% - 36px)/2.4);scroll-snap-align:start}
+.play{position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer;color:#fff}
+.play span{position:relative;background:var(--accent);color:#06202e;border-radius:30px;padding:10px 22px;font-weight:700}
+.arrow{position:absolute;top:calc(50% - 45px);width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:#06202e;font-size:24px;cursor:pointer;box-shadow:0 6px 20px #0008;z-index:2}
+.arrow.prev{left:-12px}.arrow.next{right:-12px}
+.arrow:disabled{opacity:.25;cursor:default}
+#specs table{width:100%;max-width:760px;margin:auto;border-collapse:separate;border-spacing:0;background:linear-gradient(145deg,rgba(24,57,82,.96),rgba(10,35,55,.96));border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.16)}
+#specs th,#specs td{padding:16px 20px;border-bottom:1px solid var(--line);text-align:center}
+#specs tr:last-child td{border-bottom:0}
+#specs th{color:var(--accent2);background:rgba(89,214,197,.07);font-size:15px}
+#specs td:first-child{color:var(--accent2);font-weight:700}
+#specs td{color:var(--muted)}
+#specs tbody tr:hover td{background:rgba(255,255,255,.025)}
+details{max-width:700px;margin:0 auto 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin-top:8px}
+dialog{margin:auto;border:0;background:none;max-width:94vw}
+dialog img{max-width:94vw;max-height:90vh;display:block}
+dialog::backdrop{background:#000d}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:15px}
+@media(max-width:760px){
+ .links{display:none}
+ .shots{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}
+ .card,.card.wide{grid-column:auto;min-height:0}
+ .slide{flex-basis:85%}
+ .arrow.prev{left:-8px}.arrow.next{right:-8px}
+ #specs th,#specs td{padding:12px 8px;font-size:13px}
+}
+[hidden]{display:none!important}
+@media(max-width:760px){td,th{padding:10px 8px;font-size:14px}}
+[hidden]{display:none!important}
+@media(max-width:760px){td,th{padding:10px 8px;font-size:14px}}
+
+/* ===== TayanOS desktop theme ===== */
+:root{--dock:56px;--panelw:340px;--yellow:#ffd10a}
+body{padding-left:var(--dock)}
+.dock{position:fixed;left:0;top:0;bottom:0;width:var(--dock);z-index:20;background:#0a1424ee;border-right:1px solid #ffffff1a;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0}
+.dock a,.dock button{width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:#fff;font-size:21px;cursor:pointer;transition:.2s}
+.dock a:hover,.dock button:hover{background:#ffffff22;transform:scale(1.12)}
+.dock .spacer{flex:1}
+#start{margin:0;border-radius:50%;background:#5aa9ff33}
+#start img{width:32px;height:32px}
+#clock{font-size:12px;font-weight:700;text-align:center;line-height:1.3}
+.menu{position:fixed;left:calc(var(--dock) + 8px);bottom:90px;z-index:21;width:240px;background:#14243cf5;border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 20px 50px #000a}
+.menu a{display:block;padding:9px 12px;border-radius:8px}
+.menu a:hover{background:#4a90d9}
+.desk::after{display:none}
+.desk{display:block;padding:0;text-align:left;position:relative;height:100vh;height:100svh;min-height:660px;overflow:hidden;background:#123a55 url(wallpaper-hero.jpg) center/cover}
+.icons{position:absolute;left:18px;top:20px;display:flex;flex-direction:column;gap:14px;z-index:2}
+.icon{width:104px;background:none;border:1px solid transparent;border-radius:10px;padding:8px 4px;color:#fff;font:600 13px/1.3 system-ui,sans-serif;text-align:center;cursor:pointer;text-shadow:0 1px 4px #000}
+.icon i{display:block;font-style:normal;font-size:40px;line-height:1.2}
+.icon:hover{background:#ffffff26;border-color:#ffffff55}
+.stage{position:absolute;top:0;bottom:0;left:130px;right:var(--panelw);display:grid;place-items:center;padding:16px;transition:right .35s}
+.win{width:min(100%,600px,calc((100vh - 330px) * 1.78));min-width:min(100%,440px);background:#0d1d33ee;border:1px solid #6fa8ff66;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px #000a;text-align:center;animation:pop .6s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(20px)}}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:#1b3050;font-size:13px;font-weight:700}
+.bar button{border:0;border-radius:50%;width:22px;height:22px;background:#ff6b81;color:#300;cursor:pointer;font-weight:800}
+.win .body{padding:14px 18px 18px}
+.win h1{font-size:clamp(24px,2.4vw,32px);margin-bottom:8px}
+.win .sub{font-size:14px;margin:0 0 8px;color:#dbe6fa}
+.win .btn{padding:8px 18px;font-size:14px;margin:0 4px 12px}
+.panel{position:absolute;top:0;right:0;bottom:0;width:var(--panelw);z-index:5;background:#121d33f2;border-left:1px solid #ffffff22;display:flex;flex-direction:column;font:12.5px/1.5 ui-monospace,Consolas,"DejaVu Sans Mono",monospace;transition:transform .35s}
+.sys{padding:10px 12px;background:#3a4570aa}
+.sys .r{display:flex;justify-content:space-between;gap:8px}
+.cy{color:#3fe0ff;font-weight:700}.gr{color:#5dfc8b}.ye{color:var(--yellow);font-weight:700}
+.ai{flex:1;display:flex;flex-direction:column;gap:9px;padding:10px 12px;min-height:0}
+.ai .r{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.ai select,.ai input{flex:1;min-width:0;background:#1e2b47;color:#fff;border:1px solid #405478;border-radius:7px;padding:9px;font:inherit}
+.y{background:var(--yellow);color:#111;border:0;border-radius:7px;padding:9px 14px;font:700 12.5px ui-monospace,monospace;cursor:pointer}
+.kern{border:1px solid var(--yellow);border-radius:8px;padding:6px 8px}
+.kern .y{padding:5px 10px}
+#log{flex:1;overflow-y:auto;border-top:1px solid #ffffff22;padding-top:8px;overflow-wrap:anywhere}
+#log p{margin-bottom:8px}#log .me{color:#3fe0ff}
+.tab{position:absolute;left:-28px;top:52%;width:28px;height:78px;border:0;border-radius:10px 0 0 10px;background:var(--yellow);cursor:pointer}
+.desk.hidden-ai .panel{transform:translateX(100%)}
+.desk.hidden-ai .stage{right:0}
+.tip{position:absolute;z-index:4;width:180px;padding:9px 13px;border:2px solid var(--c);border-radius:14px;background:#101c38ee;font-size:13px;line-height:1.35;pointer-events:none;animation:bob 3s ease-in-out infinite}
+.tip b{display:block;color:var(--c);font-size:15px}
+.tip::after{content:"";position:absolute;top:50%;margin-top:-7px;border:7px solid transparent}
+.tip.l::after{right:100%;border-right:14px solid var(--c)}
+.tip.r::after{left:100%;border-left:14px solid var(--c)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.t1{--c:#54e6ff;left:138px;bottom:150px}
+.t2{--c:#c99bff;left:20px;bottom:40px}
+.t3{--c:#ff6fc0;right:calc(var(--panelw) + 44px);top:calc(52% + 6px)}
+.desk.hidden-ai .t3{right:44px}
+/* sections look like desktop windows */
+section{padding:28px 0}
+section>.wrap{position:relative;background:#0d1d33d9;border:1px solid #6fa8ff55;border-radius:16px;padding:64px 28px 32px;width:calc(100% - 32px);box-shadow:0 24px 60px #0007}
+section>.wrap::before{content:"\25CF  \25CF  \25CF";position:absolute;left:0;right:0;top:0;padding:8px 16px;background:#1b3050;border-radius:15px 15px 0 0;color:var(--yellow);font-size:12px}
+.arrow.prev{left:4px}.arrow.next{right:4px}
+@media(max-width:1250px){.tip{display:none}}
+@media(max-width:900px){
+ :root{--dock:48px;--panelw:min(300px,calc(100vw - 80px))}
+ .desk{height:auto;overflow:hidden;padding-bottom:16px}
+ .icons{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;padding:12px 30px 0;gap:4px}
+ .icon{width:80px}
+ .stage,.desk.hidden-ai .stage{position:static;padding:12px 30px 12px 12px}
+ .win{width:100%;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){.win,.tip{animation:none}}
+</style>
+</head>
+<body>
+
+<nav class="dock" aria-label="Main">
+ <a href="#" title="Home">&#127968;</a>
+ <a href="#screens" title="Screenshots">&#128444;&#65039;</a>
+ <a href="#features" title="Features">&#10024;</a>
+ <a href="#videos" title="Videos">&#127916;</a>
+ <a href="#specs" title="Requirements">&#128187;</a>
+ <a href="#download" title="Download">&#128229;</a>
+ <div class="spacer"></div>
+ <button id="start" title="Start menu" aria-expanded="false"><img src="logo.png" alt="Start menu"></button>
+ <div id="clock"></div>
+</nav>
+<div class="menu" id="menu" hidden><a href="#screens">Screenshots</a><a href="#features">Features</a><a href="#videos">Videos</a><a href="#specs">Requirements</a><a href="#download">Download</a></div>
+
+<header class="desk" id="desk">
+ <div class="icons">
+  <button class="icon" id="reopen"><i>&#128193;</i>Welcome</button>
+  <button class="icon" data-go="#videos"><i>&#127916;</i>Videos</button>
+  <button class="icon" data-go="#features"><i>&#10024;</i>Features</button>
+  <button class="icon" data-go="#download"><i>&#128191;</i>Install TayanOS</button>
+ </div>
+ <div class="tip l t1" style="top:306px;bottom:auto"><b>Install OS</b>Click to get TayanOS</div>
+ <div class="tip l t2"><b>Start Menu</b>Click the logo in the dock</div>
+
+ <div class="stage">
+  <div class="win" id="win">
+   <div class="bar"><span>Welcome to TayanOs</span><button id="close" aria-label="Close welcome window">&#215;</button></div>
+   <div class="body">
+    <h1>Your computer, with AI <span>built in</span></h1>
+    <p class="sub">TayanOs is a lightweight, AI-assisted operating system with a local chatbot that works offline, no bloatware, and CUDA support for NVIDIA GPUs.</p>
+    <a class="btn main" href="#download">Get TayanOs</a>
+    <a class="btn" href="#videos">Watch it in action</a>
+    <div class="boot"><iframe id="boot" title="TayanOs boot video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tip r t3"><b>Hide AI Widget</b>Click the yellow tab</div>
+ <aside class="panel" id="panel">
+  <button class="tab" id="tab" aria-label="Hide or show AI panel">&#9654;</button>
+  <div class="sys">
+   <div class="r"><span class="cy">TAYANOS</span><span class="gr">web demo</span></div>
+   <div>Kernel: <span id="kver">7.2.12+deb13-amd64</span></div>
+   <div class="r"><span>CPU: <span id="cpu">1%</span></span><span>RAM: 1.11Gi/1.88G</span></div>
+   <div>Disk /: 16%</div>
+  </div>
+  <div class="ai">
+   <div class="r"><span class="cy">TAYANOS AI</span><span class="ye" id="state">NOT PULLED</span></div>
+   <div class="r"><select aria-label="AI model"><option>qwen2.5:1.5b (986 MB)</option></select><button class="y" id="pull">Pull</button></div>
+   <div class="r kern"><span class="ye" id="ktext">Kernel 7.3.8 ready</span><button class="y" id="update">Update</button></div>
+   <div id="log" aria-live="polite"><p>Ask about TayanOs, or type /help.</p></div>
+   <form class="r" id="chat"><input id="ask" placeholder="Ask AI or /help..." aria-label="Ask AI"><button class="y">Send</button></form>
+  </div>
+ </aside>
+</header>
+
+<section id="screens"><div class="wrap">
+ <div class="head"><h2>See TayanOs</h2><p>Click a screenshot to enlarge it.</p></div>
+ <div class="screen-slider">
+  <div class="screen-track" id="shots"></div>
+ </div>
+ <div class="screen-dots" id="screen-dots"></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+ <div class="head"><h2>What you get</h2></div>
+ <div class="grid">
+  <div class="card wide"><h3>Offline AI chatbot</h3><p>A chatbot integrated into the system that works without internet once you have downloaded one of the selected local models.</p></div>
+  <div class="card wide"><h3>CUDA for NVIDIA</h3><p>Use your NVIDIA GPU for AI and compute workloads with CUDA support.</p></div>
+  <div class="card"><h3>Kernel updater</h3><p>Checks for new kernels and gives you the option to update to the latest version.</p></div>
+  <div class="card"><h3>Zero bloatware</h3><p>A clean, lightweight system without apps you never asked for.</p></div>
+  <div class="card"><h3>Low requirements</h3><p>A lightweight Debian 13 desktop designed for modest hardware.</p></div>
+ </div>
+</div></section>
+
+<section id="videos"><div class="wrap">
+ <div class="head"><h2>Videos</h2><p>Use the arrows to see more.</p></div>
+ <div class="slider">
+  <button class="arrow prev" aria-label="Previous videos">&#8249;</button>
+  <div class="track" id="track"></div>
+  <button class="arrow next" aria-label="Next videos">&#8250;</button>
+ </div>
+</div></section>
+
+<section id="specs"><div class="wrap">
+ <div class="head"><h2>System requirements</h2></div>
+ <table>
+  <tr><th>Component</th><th>Minimum</th><th>Recommended for local AI</th></tr>
+  <tr><td>Processor</td><td>Dual-core 2 GHz+</td><td>4-core 64-bit CPU</td></tr>
+  <tr><td>Memory (RAM)</td><td>1 GB</td><td>8 GB</td></tr>
+  <tr><td>Storage</td><td>10 GB disk space</td><td>30 GB SSD</td></tr>
+  <tr><td>Graphics</td><td>Not required</td><td>NVIDIA GPU</td></tr>
+ </table>
+</div></section>
+
+<section id="download"><div class="wrap">
+ <div class="head"><h2>Download TayanOs</h2><p id="dlnote">Get the latest release.</p><a class="btn main" id="dl" hidden>Download TayanOs</a></div>
+ <p class="pass">Default password for live boot: <code>Password</code></p>
+ <details><summary>Does the chatbot need internet?</summary><p>You need internet once to download (pull) a model. After that, the chatbot works offline.</p></details>
+ <details><summary>Do I need an NVIDIA GPU?</summary><p>CUDA acceleration requires a supported NVIDIA GPU.</p></details>
+ <details><summary>Is the kernel updated without asking me?</summary><p>The updater gives you the option to move to the latest kernel version.</p></details>
+</div></section>
+
+<footer><div class="wrap">&copy; <span id="year"></span> TayanOs &middot; Developed by Tayan Sinha</div></footer>
+<dialog id="zoom"><img alt=""></dialog>
+
+<script>
+/* ========= EDIT ONLY THIS PART ========= */
+// Screenshots: put the image files next to index.html
+const SCREENSHOTS = [
+  {file:"screen-guide.jpg", caption:"Desktop guide"},
+  {file:"screen-welcome.jpg", caption:"Welcome tour"},
+  {file:"screen-menu.jpg", caption:"Apps menu and AI panel"},
+  {file:"screen-installer.jpg", caption:"Easy installer"}
+];
+// Boot video shown at the top of the page
+const BOOT_VIDEO = "https://youtu.be/5ZhzwjGSVaY";
+// Videos: paste any YouTube link. Add one line per new video.
+const VIDEOS = [
+  "",
+  "",
+  ""
+];
+// TayanOs download folder
+const DOWNLOAD_URL = "https://drive.google.com/drive/folders/1dZoBt_HHrnBOMuP8VR7OJRikhLaS4CN1?usp=sharing";
+/* ======================================= */
+
+const $ = s => document.querySelector(s);
+
+const screenTrack = $("#shots");
+const screenDots = $("#screen-dots");
+let screenIndex = 0;
+let screenTimer;
+
+SCREENSHOTS.forEach((s, i) => {
+  const f = document.createElement("figure");
+  f.className = "screen-slide";
+  f.innerHTML = `<div class="frame">${s.caption} screenshot<br>(${s.file})</div><figcaption>${s.caption}</figcaption>`;
+  const img = new Image();
+  img.alt = "TayanOs " + s.caption;
+  img.onload = () => f.firstChild.replaceChildren(img);
+  img.src = s.file;
+  f.onclick = () => { $("#zoom img").src = img.src; $("#zoom img").alt = img.alt; $("#zoom").showModal(); };
+  screenTrack.append(f);
+
+  const dot = document.createElement("button");
+  dot.setAttribute("aria-label", `Show screenshot ${i + 1}: ${s.caption}`);
+  dot.onclick = () => showScreen(i);
+  screenDots.append(dot);
+});
+
+const showScreen = i => {
+  screenIndex = (i + SCREENSHOTS.length) % SCREENSHOTS.length;
+  screenTrack.scrollTo({left: screenTrack.clientWidth * screenIndex, behavior:"smooth"});
+  [...screenDots.children].forEach((dot, j) => dot.classList.toggle("active", j === screenIndex));
+};
+const startScreenSlideshow = () => {
+  clearInterval(screenTimer);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && SCREENSHOTS.length > 1) {
+    screenTimer = setInterval(() => showScreen(screenIndex + 1), 5000);
+  }
+};
+$(".screen-slider").onmouseenter = () => clearInterval(screenTimer);
+$(".screen-slider").onmouseleave = startScreenSlideshow;
+$(".screen-slider").onfocusin = () => clearInterval(screenTimer);
+$(".screen-slider").onfocusout = startScreenSlideshow;
+addEventListener("resize", () => showScreen(screenIndex));
+showScreen(0);
+startScreenSlideshow();
+
+
+$("#zoom").onclick = () => $("#zoom").close();
+
+const videoId = u => (u.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/) || [])[1];
+const bootId = videoId(BOOT_VIDEO);
+const auto = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1;
+// Opened as a local file, YouTube shows Error 153, so link to YouTube instead
+const local = location.protocol === "file:";
+const thumbLink = (id, label) => `<a href="https://youtu.be/${id}" target="_blank" rel="noopener" style="position:absolute;inset:0;display:grid;place-items:center"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span style="position:relative;background:var(--accent);color:#06202e;border-radius:30px;padding:10px 22px;font-weight:700">&#9654; ${label}</span></a>`;
+if (local) { $(".boot").style.position = "relative"; $(".boot").innerHTML = thumbLink(bootId, "Watch on YouTube"); }
+else $("#boot").src = `https://www.youtube-nocookie.com/embed/${bootId}?autoplay=${auto}&mute=1&loop=1&playlist=${bootId}&playsinline=1&rel=0`;
+const track = $("#track");
+VIDEOS.forEach((url, i) => {
+  const d = document.createElement("div");
+  d.className = "slide frame";
+  const id = videoId(url);
+  if (!id) d.textContent = `Video ${i+1} coming soon`;
+  else if (local) d.innerHTML = thumbLink(id, "Watch on YouTube");
+  else {
+    d.innerHTML = `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><button class="play" aria-label="Play video ${i+1}"><span>&#9654; Play</span></button>`;
+    d.querySelector("button").onclick = () => {
+      d.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" title="TayanOs video ${i+1}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    };
+  }
+  track.append(d);
+});
+
+const prev = $(".prev"), next = $(".next");
+const step = d => track.scrollBy({left: d * (track.firstElementChild.offsetWidth + 18), behavior:"smooth"});
+prev.onclick = () => step(-1);
+next.onclick = () => step(1);
+const sync = () => {
+  prev.disabled = track.scrollLeft < 5;
+  next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 5;
+};
+track.addEventListener("scroll", sync);
+addEventListener("resize", sync);
+sync();
+
+if (DOWNLOAD_URL) { $("#dl").href = DOWNLOAD_URL; $("#dl").hidden = false; $("#dlnote").textContent = "Get the latest release."; }
+$("#year").textContent = new Date().getFullYear();
+
+/* ===== desktop extras ===== */
+const desk = $("#desk");
+const tick = () => $("#clock").innerHTML = new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).replace(/\s/,"<br>");
+tick(); setInterval(tick, 1000);
+$("#start").onclick = e => { e.stopPropagation(); $("#menu").hidden = !$("#menu").hidden; $("#start").setAttribute("aria-expanded", !$("#menu").hidden); };
+addEventListener("click", () => { $("#menu").hidden = true; $("#start").setAttribute("aria-expanded", false); });
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => $(b.dataset.go).scrollIntoView());
+$("#close").onclick = () => $("#win").hidden = true;
+$("#reopen").onclick = () => $("#win").hidden = false;
+const toggleAI = () => { const off = desk.classList.toggle("hidden-ai"); $("#tab").innerHTML = off ? "&#9664;" : "&#9654;"; };
+$("#tab").onclick = toggleAI;
+if (matchMedia("(max-width:900px)").matches) toggleAI();
+setInterval(() => $("#cpu").textContent = (1 + Math.floor(Math.random()*5)) + "%", 2000);
+
+const say = (text, cls) => { const p = document.createElement("p"); p.textContent = text; if (cls) p.className = cls; $("#log").append(p); $("#log").scrollTop = $("#log").scrollHeight; };
+$("#pull").onclick = () => {
+  let n = 0; $("#pull").disabled = true;
+  const t = setInterval(() => {
+    n += 10; $("#state").textContent = n + "%";
+    if (n >= 100) { clearInterval(t); $("#state").textContent = "READY"; say("Demo only: nothing was downloaded. In TayanOs, the model works offline once pulled."); }
+  }, 200);
+};
+$("#update").onclick = () => {
+  $("#kver").textContent = "7.3.8"; $("#ktext").textContent = "Kernel up to date"; $("#update").hidden = true;
+  say("Demo only: your computer was not changed. TayanOs gives you the option to update the kernel.");
+};
+const ANSWERS = [
+  [/^\/help/, "Ask about: offline use, NVIDIA, kernel, requirements, password, download."],
+  [/^\//, "That command runs inside TayanOs, not on this website."],
+  [/offline|internet/, "You need internet once to pull a model. After that, the chatbot works offline."],
+  [/nvidia|gpu|cuda/, "CUDA acceleration requires a supported NVIDIA GPU. A GPU is not required to run TayanOs."],
+  [/kernel|update/, "The updater gives you the option to move to the latest kernel version."],
+  [/require|spec|ram|cpu|disk|storage/, "Minimum: dual-core 2 GHz+, 1 GB RAM, 10 GB disk. For local AI: 4-core 64-bit CPU, 8 GB RAM, 30 GB SSD, NVIDIA GPU."],
+  [/password|login/, "The default password for live boot is: Password"],
+  [/download|install|iso/, DOWNLOAD_URL ? "Use the Download section to get the latest release." : "The first public download is coming soon."]
+];
+$("#chat").onsubmit = e => {
+  e.preventDefault();
+  const q = $("#ask").value.trim(); if (!q) return;
+  $("#ask").value = ""; say("> " + q, "me");
+  const hit = ANSWERS.find(a => a[0].test(q.toLowerCase()));
+  say(hit ? hit[1] : "This web demo only knows a few topics. Type /help.");
+};
+</script>
+</body>
+</html>
